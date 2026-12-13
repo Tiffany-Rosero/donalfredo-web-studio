@@ -4,6 +4,7 @@
 */
 import Contenedor from "../ui/Contenedor.astro";
 import Boton from "../ui/Boton.astro";
+import UbicacionHorario from "../gadgets/UbicacionHorario.astro";
 ---
 
 <section id="contacto-formulario" class="py-12 sm:py-16 md:py-24">
@@ -127,8 +128,24 @@ import Boton from "../ui/Boton.astro";
           </div>
         </div>
 
+        <!-- Mapa -->
+        <iframe
+          title="Mapa de Embutidos Don Alfredo"
+          src="https://www.google.com/maps?q=Embutidos+Don+Alfredo,+J+Gutiérrez+S9-125,+Quito,+Ecuador&output=embed"
+          class="mt-6 h-56 w-full rounded-marca borde-marca"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+        <!-- Cerrado ahora y Horario con reloj -->
+        <UbicacionHorario
+          horario={[
+            { texto: "Lunes a viernes", dias: [1, 2, 3, 4, 5], abre: "09:00", cierra: "18:00" },
+            { texto: "Sábado", dias: [6], abre: "10:00", cierra: "14:00" },
+          ]}
+        />
+
         <!-- Redes sociales -->
-        <div class="mt-10 border-t border-marca-contraste/20 pt-6">
+        <div class="mt-8 border-t border-marca-contraste/20 pt-6">
           <p class="text-xs font-bold tracking-wider text-marca-contraste uppercase opacity-80">
             Síguenos en redes sociales
           </p>

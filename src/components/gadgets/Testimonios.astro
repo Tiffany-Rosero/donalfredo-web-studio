@@ -1,0 +1,62 @@
+---
+/*
+  GADGET 04 · Testimonios
+  Opiniones cortas de clientes reales, con nombre y (opcional) foto y detalle.
+  Funciona mejor con 3 o 4 testimonios de menos de 30 palabras.
+
+  Uso:
+    import Testimonios from "../components/gadgets/Testimonios.astro";
+    <Testimonios
+      lista={[
+        { texto: "Llegó a tiempo y quedó igual a lo que pedimos.", nombre: "Ana Torres", detalle: "Quito" },
+        { texto: "Atención rápida por WhatsApp.", nombre: "Luis Mena", detalle: "Cliente desde 2024", foto: "/clientes/luis.jpg" },
+      ]}
+    />
+
+  foto: opcional, en public/ (cuadrada, mínimo 96 x 96 px).
+*/
+
+interface Testimonio {
+  texto: string;
+  nombre: string;
+  detalle?: string;
+  foto?: string;
+}
+
+interface Props {
+  lista: Testimonio[];
+}
+
+const { lista } = Astro.props;
+---
+
+<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-revelar-cascada>
+  {
+    lista.map((t) => (
+      <figure class="flex flex-col gap-6 rounded-marca bg-superficie p-8 shadow-marca borde-marca">
+        <span aria-hidden="true" class="font-titulos text-6xl leading-none text-texto-suave">
+          “
+        </span>
+        <blockquote class="-mt-6 flex-1 text-xl leading-snug font-bold tracking-tight md:text-2xl">
+          {t.texto}
+        </blockquote>
+        <figcaption class="flex items-center gap-3">
+          {t.foto && (
+            <img
+              src={t.foto}
+              alt=""
+              loading="lazy"
+              width="48"
+              height="48"
+              class="size-12 rounded-full object-cover"
+            />
+          )}
+          <span>
+            <span class="block font-bold">{t.nombre}</span>
+            {t.detalle && <span class="block text-sm text-texto-suave">{t.detalle}</span>}
+          </span>
+        </figcaption>
+      </figure>
+    ))
+  }
+</div>

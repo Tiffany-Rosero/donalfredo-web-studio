@@ -1,0 +1,88 @@
+---
+/*
+  GADGET 08 · Cifras que suben
+  Números que cuentan desde 0 cuando aparecen en pantalla ("+120 clientes", "8 años").
+  Si el visitante pidió menos movimiento, o en sitio.ts animacion es "ninguna",
+  se muestran directamente con su valor final.
+
+  Uso:
+    import Cifras from "../components/gadgets/Cifras.astro";
+    <Cifras
+      lista={[
+        { valor: 120, antes: "+", texto: "clientes felices" },
+        { valor: 8, despues: " años", texto: "de experiencia" },
+        { valor: 98, despues: "%", texto: "nos recomienda" },
+      ]}
+    />
+
+  Usa cifras reales de tu marca. Entre 2 y 4 se ven mejor.
+*/
+
+interface Cifra {
+  valor: number;
+  antes?: string; // ej. "+" o "$"
+  despues?: string; // ej. "%" o " años"
+  texto: string;
+}
+
+interface Props {
+  lista: Cifra[];
+}
+
+const { lista } = Astro.props;
+---
+
+<!-- En computadora, una columna por cifra: 2, 3 o 4 ocupan todo el ancho, parejas -->
+<dl
+  class="grid grid-cols-2 gap-8 md:grid-cols-[repeat(var(--columnas),minmax(0,1fr))]"
+  style={`--columnas: ${lista.length}`}
+  data-revelar-cascada
+>
+  {
+    lista.map((c) => (
+      <div class="flex flex-col-reverse gap-1 border-t border-borde pt-4">
+        <dt class="text-texto-suave">{c.texto}</dt>
+        <dd class="font-titulos text-5xl font-bold tracking-tight md:text-6xl">
+          {c.antes}
+          <span class="cifra" data-valor={c.valor}>
+            {c.valor.toLocaleString("es-EC")}
+          </span>
+          {c.despues}
+        </dd>
+      </div>
+    ))
+  }
+</dl>
+
+<script>
+  const quieto =
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    document.documentElement.dataset.animacion === "ninguna";
+
+  if (!quieto) {
+    const observador = new IntersectionObserver(
+      (entradas) => {
+        entradas.forEach((entrada) => {
+          if (!entrada.isIntersecting) return;
+          observador.unobserve(entrada.target);
+          const el = entrada.target as HTMLElement;
+          const final = Number(el.dataset.valor);
+          const inicio = performance.now();
+          const duracion = 1500;
+          const paso = (t: number) => {
+            const avance = Math.min((t - inicio) / duracion, 1);
+            const suave = 1 - (1 - avance) ** 3;
+            el.textContent = Math.round(final * suave).toLocaleString("es-EC");
+            if (avance < 1) requestAnimationFrame(paso);
+          };
+          requestAnimationFrame(paso);
+        });
+      },
+      { threshold: 0.5 },
+    );
+    document.querySelectorAll<HTMLElement>(".cifra").forEach((el) => {
+      el.textContent = "0";
+      observador.observe(el);
+    });
+  }
+</script>

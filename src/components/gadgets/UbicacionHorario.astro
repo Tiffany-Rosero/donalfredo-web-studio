@@ -1,0 +1,84 @@
+---
+interface Tramo {
+  texto: string;
+  dias: number[];
+  abre: string;
+  cierra: string;
+}
+
+interface Props {
+  horario: Tramo[];
+}
+
+const { horario } = Astro.props;
+---
+
+<div class="mt-6 flex flex-col gap-5 text-marca-contraste">
+  <p
+    class="horario-estado hidden w-fit items-center gap-2 rounded-marca bg-fondo px-4 py-2 text-sm font-bold text-texto borde-marca"
+    data-horario={JSON.stringify(horario)}
+    aria-live="polite"
+  >
+    <span class="horario-punto size-3 rounded-full"></span>
+    <span class="horario-texto"></span>
+  </p>
+
+  <div class="flex items-start gap-4">
+    <div
+      class="flex h-11 w-11 shrink-0 items-center justify-center rounded-marca bg-fondo text-marca borde-marca"
+    >
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+      </svg>
+    </div>
+    <div class="flex-1">
+      <p class="text-xs font-bold text-marca-contraste uppercase opacity-75">Horario</p>
+      <dl class="mt-2 text-sm">
+        {
+          horario.map((t) => (
+            <div class="flex justify-between gap-4 border-b border-marca-contraste/20 py-2">
+              <dt class="font-medium text-marca-contraste">{t.texto}</dt>
+              <dd class="text-marca-contraste/90">
+                {t.abre} a {t.cierra}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</div>
+
+<script>
+  type Tramo = { dias: number[]; abre: string; cierra: string };
+  const DIAS: Record<string, number> = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  const minutos = (h: string) => Number(h.split(":")[0]) * 60 + Number(h.split(":")[1]);
+
+  document.querySelectorAll<HTMLElement>(".horario-estado").forEach((caja) => {
+    const horario: Tramo[] = JSON.parse(caja.dataset.horario ?? "[]");
+    const partes = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Guayaquil",
+      weekday: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    }).formatToParts(new Date());
+    const valor = (tipo: string) => partes.find((p) => p.type === tipo)?.value ?? "";
+    const dia = DIAS[valor("weekday")];
+    const ahora = Number(valor("hour")) * 60 + Number(valor("minute"));
+
+    const tramo = horario.find(
+      (t) => t.dias.includes(dia) && ahora >= minutos(t.abre) && ahora < minutos(t.cierra),
+    );
+    const texto = caja.querySelector(".horario-texto");
+    const punto = caja.querySelector(".horario-punto");
+    if (!texto || !punto) return;
+    texto.textContent = tramo ? `Abierto ahora · cierra a las ${tramo.cierra}` : "Cerrado ahora";
+    punto.classList.add(tramo ? "bg-marca" : "bg-texto-suave");
+    caja.classList.replace("hidden", "flex");
+  });
+</script>

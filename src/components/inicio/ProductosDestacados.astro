@@ -10,6 +10,7 @@ import Boton from "../ui/Boton.astro";
 import img01 from "@pack/imagenes/producto_destacado_01..jpeg";
 import img02 from "@pack/imagenes/producto_destacado_02.png";
 import img03 from "@pack/imagenes/producto_destacado_03.png";
+import Cifras from "../gadgets/Cifras.astro";
 
 const productos = [
   {
@@ -33,52 +34,66 @@ const productos = [
 ];
 ---
 
-<Seccion id="productos-destacados" titulo="Nuestros productos destacados.">
-  <p class="-mt-4 mb-10 max-w-2xl text-base text-texto sm:text-lg" data-revelar>
-    Encuentra una variedad de embutidos ideales para disfrutar en tus comidas y preparar tus recetas
-    favoritas.
-  </p>
+<div class="[&_h2]:mx-auto [&_h2]:text-center">
+  <Seccion id="productos-destacados" titulo="Nuestros productos destacados">
+    <div class="flex justify-center">
+      <p class="-mt-4 mb-10 max-w-2xl text-center text-base text-texto sm:text-lg" data-revelar>
+        Encuentra una variedad de embutidos ideales para disfrutar en tus comidas y preparar tus
+        recetas favoritas.
+      </p>
+    </div>
 
-  <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3" data-revelar-cascada>
-    {
-      productos.map((item) => (
-        <article
-          class="relative flex flex-col overflow-hidden rounded-marca bg-fondo shadow-marca borde-marca"
-          data-revelar
-        >
-          <div class="relative h-60 w-full overflow-hidden sm:h-64">
-            <Image
-              src={item.imagen}
-              alt={item.alt}
-              class="h-full w-full object-cover transition duration-300 hover:scale-105"
-            />
-          </div>
-
-          <div class="relative flex flex-1 flex-col justify-between p-6 pb-10">
-            <div>
-              <h3 class="text-2xl font-bold tracking-tight text-texto">{item.titulo}</h3>
-              <p class="mt-2 text-base text-texto">{item.descripcion}</p>
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3" data-revelar-cascada>
+      {
+        productos.map((item) => (
+          <article
+            class="relative flex flex-col overflow-hidden rounded-marca bg-fondo shadow-marca borde-marca"
+            data-revelar
+          >
+            <div class="relative h-60 w-full overflow-hidden sm:h-64">
+              <Image
+                src={item.imagen}
+                alt={item.alt}
+                class="h-full w-full object-cover transition duration-300 hover:scale-105"
+              />
             </div>
 
-            <div
-              class="pointer-events-none absolute inset-x-0 bottom-0 leading-none"
-              aria-hidden="true"
-            >
-              <svg
-                viewBox="0 0 500 40"
-                preserveAspectRatio="none"
-                class="h-4 w-full fill-current text-borde opacity-40"
+            <div class="relative flex flex-1 flex-col justify-between p-6 pb-10">
+              <div>
+                <h3 class="text-2xl font-bold tracking-tight text-texto">{item.titulo}</h3>
+                <p class="mt-2 text-base text-texto">{item.descripcion}</p>
+              </div>
+
+              <div
+                class="pointer-events-none absolute inset-x-0 bottom-0 leading-none"
+                aria-hidden="true"
               >
-                <path d="M0,20 C150,40 350,0 500,20 L500,40 L0,40 Z" />
-              </svg>
+                <svg
+                  viewBox="0 0 500 40"
+                  preserveAspectRatio="none"
+                  class="h-4 w-full fill-current text-borde opacity-40"
+                >
+                  <path d="M0,20 C150,40 350,0 500,20 L500,40 L0,40 Z" />
+                </svg>
+              </div>
             </div>
-          </div>
-        </article>
-      ))
-    }
-  </div>
+          </article>
+        ))
+      }
+    </div>
 
-  <div class="mt-12 text-center" data-revelar>
-    <Boton href="/productos">Ver catálogo completo</Boton>
-  </div>
-</Seccion>
+    <div class="mt-12 text-center" data-revelar>
+      <Boton href="/productos">Ver catálogo completo</Boton>
+    </div>
+  </Seccion>
+  <section class="mx-auto w-full max-w-5xl px-4 py-16 sm:px-6">
+    <h2 class="mb-10 text-3xl tracking-tight md:text-5xl" data-revelar>HECHOS CON TRADICIÓN</h2>
+    <Cifras
+      lista={[
+        { valor: 120, antes: "+", texto: "clientes" },
+        { valor: 10, despues: " años", texto: "de experiencia" },
+        { valor: 98, despues: "%", texto: "nos recomienda" },
+      ]}
+    />
+  </section>
+</div>

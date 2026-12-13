@@ -8,6 +8,7 @@ import Portada from "../components/inicio/Portada.astro";
 import ProductosDestacados from "../components/inicio/ProductosDestacados.astro";
 import SobreNosotrosResumen from "../components/inicio/SobreNosotrosResumen.astro";
 import RecetasResumen from "../components/inicio/RecetasResumen.astro";
+import Testimonios from "../components/gadgets/Testimonios.astro";
 ---
 
 <Layout title="Inicio">
@@ -15,4 +16,33 @@ import RecetasResumen from "../components/inicio/RecetasResumen.astro";
   <ProductosDestacados />
   <SobreNosotrosResumen />
   <RecetasResumen />
+  <section class="mx-auto w-full max-w-5xl px-4 py-16 sm:px-6">
+    <h2 class="mb-10 text-3xl tracking-tight md:text-5xl" data-revelar>
+      Lo que dicen nuestros clientes
+    </h2>
+    <Testimonios
+      lista={[
+        {
+          texto:
+            "Excelente la atención te pesan y sellan al vacío por un costo adicional del que esta marcado, excelente opción para llevar a otra provincia",
+          nombre: "Lucia Delgado",
+          detalle: "Quito",
+          foto: "/clientes/cliente-1.png",
+        },
+        {
+          texto:
+            "Los mejores embutidos de Quito, calidad y sabor que no se comparan, llevo años consumiendo sus productos y todo excelente",
+          nombre: "Deyanira",
+          detalle: "Sto.Domingo",
+          foto: "/clientes/cliente-2.png",
+        },
+        {
+          texto: "Me gustan las salchichas, desde niña las he consumido ya tengo 40 y todo es rico",
+          nombre: "María Criollo",
+          detalle: "Quito",
+          foto: "/clientes/cliente-3.png",
+        },
+      ]}
+    />
+  </section>
 </Layout>
