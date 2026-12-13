@@ -7,7 +7,7 @@
 import "../styles/global.css";
 import Encabezado from "../components/Encabezado.astro";
 import PiePagina from "../components/PiePagina.astro";
-import { sitio, whatsapp } from "../datos/sitio";
+import { redes, sitio, whatsapp } from "../datos/sitio";
 import WhatsappFlotante from "../components/gadgets/WhatsappFlotante.astro";
 
 interface Props {
@@ -20,6 +20,15 @@ const urlPagina = new URL(Astro.url.pathname, Astro.site).href;
 const imagenOG = new URL("/og.jpg", Astro.site).href;
 const ocultarWhatsapp =
   Astro.url.pathname.includes("/productos") || Astro.url.pathname.includes("/contacto");
+const datosMarca = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: sitio.nombre,
+  url: Astro.site?.href,
+  logo: new URL("/web-app-manifest-512x512.png", Astro.site).href,
+  email: sitio.correo,
+  sameAs: redes.map((red) => red.href),
+};
 ---
 
 <!doctype html>
@@ -45,6 +54,8 @@ const ocultarWhatsapp =
     <meta name="twitter:card" content="summary_large_image" />
 
     <title>{title}</title>
+    <link rel="canonical" href={urlPagina} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(datosMarca)} />
 
     <!-- Activa el estado inicial de las animaciones antes de pintar la página -->
     <script is:inline>
