@@ -1,37 +1,183 @@
 ---
 /*
   Pie de página del sitio. Los datos salen de src/datos/sitio.ts.
+  Incluye el truco inspirado en yung.studio: botones con borde blanco sobre fondo vino (#790B10)
+  que se rellenan de blanco e invierten su color a vino al interactuar.
 */
 import Contenedor from "./ui/Contenedor.astro";
-import { redes, sitio } from "../datos/sitio";
+import { menu, redes, sitio } from "../datos/sitio";
 
 const anio = new Date().getFullYear();
 const pie = sitio.pie || `© ${anio} ${sitio.nombre}`;
 ---
 
-<footer class="border-t border-borde bg-superficie text-sm">
-  <Contenedor class="flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
-    <p>{pie}</p>
+<footer class="bg-marca text-sm text-marca-contraste">
+  <Contenedor class="py-10">
+    <!-- Fila superior: íconos circulares a la izquierda y enlaces del menú a la derecha -->
+    <div class="flex flex-col items-center justify-between gap-6 lg:flex-row">
+      {
+        redes.length > 0 && (
+          <ul class="flex flex-wrap items-center justify-center gap-3">
+            {redes.map((red) => (
+              <li>
+                <a
+                  href={red.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={red.nombre}
+                  class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-marca-contraste text-marca-contraste transition-colors duration-200 hover:bg-marca-contraste hover:text-marca focus-visible:bg-marca-contraste focus-visible:text-marca active:bg-marca-contraste active:text-marca motion-reduce:transition-none"
+                >
+                  {red.nombre === "Facebook" ? (
+                    <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V5c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H7.7v3h2.6v8h3.2z" />
+                    </svg>
+                  ) : (
+                    <svg
+                      class="h-5 w-5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <rect x="3" y="3" width="18" height="18" rx="5" ry="5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                  )}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
 
-    {
-      (sitio.correo || redes.length > 0) && (
-        <ul class="flex flex-wrap gap-4">
-          {sitio.correo && (
-            <li>
-              <a href={`mailto:${sitio.correo}`} class="underline underline-offset-4">
-                {sitio.correo}
-              </a>
-            </li>
-          )}
-          {redes.map((red) => (
-            <li>
-              <a href={red.href} class="underline underline-offset-4">
-                {red.nombre}
-              </a>
-            </li>
-          ))}
+      <nav aria-label="Menú del pie de página" class="w-full lg:w-auto">
+        <ul
+          data-pie-menu
+          class="relative flex flex-wrap items-center justify-center gap-2 lg:justify-end"
+        >
+          <span
+            aria-hidden="true"
+            data-pie-indicador
+            class="pointer-events-none absolute top-0 left-0 z-0 rounded-marca bg-marca-contraste opacity-0"
+          ></span>
+          {
+            menu.map((enlace) => (
+              <li>
+                <a
+                  href={enlace.href}
+                  data-pie-enlace
+                  class="relative z-10 inline-flex items-center justify-center rounded-marca border border-marca-contraste px-4 py-2 text-xs font-bold tracking-wider text-marca-contraste uppercase transition-colors duration-200 focus-visible:bg-marca-contraste focus-visible:text-marca active:bg-marca-contraste active:text-marca data-[activo=true]:text-marca motion-reduce:transition-none motion-reduce:hover:bg-marca-contraste motion-reduce:hover:text-marca"
+                >
+                  {enlace.texto}
+                </a>
+              </li>
+            ))
+          }
         </ul>
-      )
-    }
+      </nav>
+    </div>
+
+    <!-- Línea fina separadora -->
+    <hr class="my-6 border-t border-marca-contraste/30" />
+
+    <!-- Fila inferior: botón circular volver arriba y derechos reservados a la derecha -->
+    <div
+      class="flex flex-col-reverse items-center justify-between gap-4 text-center sm:flex-row sm:text-right"
+    >
+      <button
+        type="button"
+        data-volver-arriba
+        aria-label="Volver arriba"
+        class="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-marca-contraste text-marca-contraste transition-colors duration-200 hover:bg-marca-contraste hover:text-marca focus-visible:bg-marca-contraste focus-visible:text-marca active:bg-marca-contraste active:text-marca motion-reduce:transition-none"
+      >
+        <svg
+          class="h-5 w-5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"></path>
+        </svg>
+      </button>
+
+      <p class="text-xs text-marca-contraste/95 sm:text-sm">{pie}</p>
+    </div>
   </Contenedor>
 </footer>
+
+<script>
+  import { animate } from "motion";
+
+  const prefiereMenosMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Botón circular para volver arriba
+  document.querySelectorAll<HTMLButtonElement>("[data-volver-arriba]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: prefiereMenosMovimiento ? "auto" : "smooth",
+      });
+    });
+  });
+
+  // Truco yung.studio: relleno blanco que se desliza de una opción a otra en el menú del pie
+  document.querySelectorAll<HTMLElement>("[data-pie-menu]").forEach((contenedorMenu) => {
+    const indicador = contenedorMenu.querySelector<HTMLElement>("[data-pie-indicador]");
+    const enlaces = contenedorMenu.querySelectorAll<HTMLAnchorElement>("[data-pie-enlace]");
+    if (!indicador || enlaces.length === 0) return;
+
+    const limpiarActivos = () => {
+      enlaces.forEach((item) => item.removeAttribute("data-activo"));
+    };
+
+    const activarEnlace = (enlace: HTMLAnchorElement) => {
+      limpiarActivos();
+      enlace.setAttribute("data-activo", "true");
+
+      if (prefiereMenosMovimiento) {
+        enlaces.forEach((item) => item.classList.remove("bg-marca-contraste"));
+        enlace.classList.add("bg-marca-contraste");
+        return;
+      }
+
+      animate(
+        indicador,
+        {
+          x: enlace.offsetLeft,
+          y: enlace.offsetTop,
+          width: enlace.offsetWidth,
+          height: enlace.offsetHeight,
+          opacity: 1,
+        },
+        { duration: 0.22 },
+      );
+    };
+
+    const desactivarMenu = () => {
+      limpiarActivos();
+      if (prefiereMenosMovimiento) {
+        enlaces.forEach((item) => item.classList.remove("bg-marca-contraste"));
+        return;
+      }
+      animate(indicador, { opacity: 0 }, { duration: 0.18 });
+    };
+
+    enlaces.forEach((enlace) => {
+      enlace.addEventListener("pointerenter", () => activarEnlace(enlace));
+      enlace.addEventListener("focus", () => activarEnlace(enlace));
+      enlace.addEventListener("touchstart", () => activarEnlace(enlace), { passive: true });
+    });
+
+    contenedorMenu.addEventListener("mouseleave", desactivarMenu);
+    contenedorMenu.addEventListener("focusout", (evento) => {
+      const destino = evento.relatedTarget as Node | null;
+      if (!destino || !contenedorMenu.contains(destino)) {
+        desactivarMenu();
+      }
+    });
+  });
+</script>

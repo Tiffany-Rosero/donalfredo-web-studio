@@ -1,38 +1,110 @@
 ---
-import { Image } from "astro:assets";
+/*
+  Sección Tradición que se comparte en la página de inicio.
+  - Arriba: franja horizontal vino (#790B10) con el título "Tradición que se comparte."
+    que entra deslizándose hacia la izquierda y cambia a naranja (#F58220) en hover/toque.
+  - Abajo: el párrafo descriptivo y el botón "Conócenos" centrados.
+*/
 import Contenedor from "../ui/Contenedor.astro";
 import Boton from "../ui/Boton.astro";
-import fotoTradicion from "@pack/imagenes/Portada_embutidos.png";
 ---
 
-<section id="sobre-nosotros-resumen" class="py-16 md:py-24">
-  <Contenedor>
-    <div class="grid items-stretch gap-8 lg:grid-cols-2" data-revelar-cascada>
-      <div class="overflow-hidden rounded-marca shadow-marca borde-marca" data-revelar>
-        <Image
-          src={fotoTradicion}
-          alt="Fotografía representativa de la tradición de Don Alfredo"
-          class="h-64 min-h-75 w-full object-cover sm:h-80 lg:h-full lg:min-h-90"
-        />
-      </div>
+<section id="sobre-nosotros-resumen" class="py-12 md:py-20">
+  <!-- Franja horizontal vino con "Tradición que se comparte." -->
+  <div
+    data-tradicion-tarjeta
+    class="group relative flex w-full items-center justify-center overflow-hidden bg-marca px-4 py-12 sm:py-16"
+  >
+    <!-- Onda fluida decorativa al interactuar -->
+    <svg
+      aria-hidden="true"
+      data-tradicion-mancha
+      viewBox="0 0 1440 320"
+      preserveAspectRatio="none"
+      class="pointer-events-none absolute inset-0 h-full w-full fill-current text-borde/20 opacity-0"
+    >
+      <path d="M-40,170 C240,80 560,250 920,140 C1180,60 1340,170 1480,110 L1480,340 L-40,340 Z"
+      ></path>
+    </svg>
 
-      <div
-        class="flex flex-col items-center justify-center rounded-marca bg-marca p-8 text-center text-marca-contraste shadow-marca borde-marca sm:p-12 lg:items-start lg:text-left"
-        data-revelar
+    <div class="relative z-10 flex max-w-4xl flex-col items-center text-center">
+      <h2
+        data-tradicion-palabra
+        class="font-titulos text-4xl leading-none font-bold tracking-wider text-marca-contraste transition-colors duration-300 select-none group-hover:text-borde group-active:text-borde motion-reduce:transition-none sm:text-6xl lg:text-7xl"
       >
-        <h2 class="text-3xl font-bold tracking-tight text-marca-contraste sm:text-4xl lg:text-5xl">
-          Tradición que se comparte.
-        </h2>
+        Tradición que se comparte.
+      </h2>
+      <span
+        aria-hidden="true"
+        data-tradicion-linea
+        class="mt-4 h-1 w-16 rounded-full bg-borde opacity-80"></span>
+    </div>
+  </div>
 
-        <p class="mt-4 text-base text-marca-contraste opacity-95 sm:text-lg">
-          En Embutidos Don Alfredo buscamos llevar sabor y tradición a cada hogar, ofreciendo
-          productos que acompañan los momentos más especiales.
-        </p>
+  <!-- Párrafo y botón debajo (sin repetir título) -->
+  <Contenedor>
+    <div class="mx-auto mt-10 flex max-w-2xl flex-col items-center text-center" data-revelar>
+      <p class="text-base leading-relaxed text-texto sm:text-lg">
+        En Embutidos Don Alfredo buscamos llevar sabor y tradición a cada hogar, ofreciendo
+        productos que acompañan los momentos más especiales.
+      </p>
 
-        <div class="mt-8">
-          <Boton href="/nosotros">Conócenos</Boton>
-        </div>
+      <div class="mt-8">
+        <Boton href="/nosotros">Conócenos</Boton>
       </div>
     </div>
   </Contenedor>
 </section>
+
+<script>
+  import { animate, inView } from "motion";
+
+  const prefiereMenosMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.querySelectorAll<HTMLElement>("[data-tradicion-tarjeta]").forEach((tarjeta) => {
+    const titulo = tarjeta.querySelector<HTMLElement>("[data-tradicion-palabra]");
+    const linea = tarjeta.querySelector<HTMLElement>("[data-tradicion-linea]");
+    const mancha = tarjeta.querySelector<SVGElement>("[data-tradicion-mancha]");
+    if (!titulo || !linea || !mancha) return;
+
+    if (!prefiereMenosMovimiento) {
+      // Estado inicial desplazado a la derecha para entrar hacia la izquierda
+      animate(titulo, { opacity: 0, x: 80 }, { duration: 0 });
+      animate(linea, { opacity: 0, x: 80, scaleX: 0.4 }, { duration: 0 });
+      animate(mancha, { opacity: 0, x: 60 }, { duration: 0 });
+
+      inView(
+        tarjeta,
+        () => {
+          animate(mancha, { opacity: [0, 0.45], x: [60, 0] }, { duration: 0.7 });
+          animate(titulo, { opacity: [0, 1], x: [80, 0] }, { duration: 0.6, delay: 0.08 });
+          animate(
+            linea,
+            { opacity: [0, 0.85], x: [80, 0], scaleX: [0.4, 1] },
+            { duration: 0.55, delay: 0.18 },
+          );
+        },
+        { amount: 0.25 },
+      );
+
+      const activarHover = () => {
+        animate(titulo, { scale: 1.06 }, { duration: 0.28 });
+        animate(linea, { scaleX: 1.75 }, { duration: 0.28 });
+        animate(mancha, { opacity: 0.95, y: -8, scale: 1.04 }, { duration: 0.35 });
+      };
+
+      const desactivarHover = () => {
+        animate(titulo, { scale: 1 }, { duration: 0.28 });
+        animate(linea, { scaleX: 1 }, { duration: 0.28 });
+        animate(mancha, { opacity: 0.45, y: 0, scale: 1 }, { duration: 0.35 });
+      };
+
+      tarjeta.addEventListener("pointerenter", activarHover);
+      tarjeta.addEventListener("pointerleave", desactivarHover);
+      tarjeta.addEventListener("touchstart", activarHover, { passive: true });
+      tarjeta.addEventListener("touchend", desactivarHover, { passive: true });
+    } else {
+      animate(mancha, { opacity: 0.45 }, { duration: 0 });
+    }
+  });
+</script>

@@ -13,6 +13,11 @@ export const sitio = {
   animacion: "sutil" as "ninguna" | "sutil" | "marcada",
 };
 
+export const whatsapp = {
+  numero: "593962868133",
+  mensaje: "Hola, quiero consultar por sus embutidos",
+};
+
 /*
   Tipo de menú (sección 7 del brief):
   - "barra": enlaces siempre visibles (en celular bajan a otra línea si no caben).

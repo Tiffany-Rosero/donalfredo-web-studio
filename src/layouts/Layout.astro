@@ -7,8 +7,9 @@
 import "../styles/global.css";
 import Encabezado from "../components/Encabezado.astro";
 import PiePagina from "../components/PiePagina.astro";
-import { sitio } from "../datos/sitio";
+import { sitio, whatsapp } from "../datos/sitio";
 import WhatsappFlotante from "../components/gadgets/WhatsappFlotante.astro";
+
 interface Props {
   title: string;
   description?: string;
@@ -77,10 +78,6 @@ const ocultarWhatsapp =
 
       iniciarAnimaciones();
     </script>
-    {
-      !ocultarWhatsapp && (
-        <WhatsappFlotante numero="593962868133" mensaje="Hola, quiero información" />
-      )
-    }
+    {!ocultarWhatsapp && <WhatsappFlotante numero={whatsapp.numero} mensaje={whatsapp.mensaje} />}
   </body>
 </html>

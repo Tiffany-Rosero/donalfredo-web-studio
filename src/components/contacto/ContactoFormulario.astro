@@ -1,10 +1,21 @@
 ---
 /*
-  Sección Contacto rediseñada con tarjeta integrada (Split Card).
+  Sección Contacto con funcionalidades reales:
+  - WhatsApp con número +593 96 286 8133 y mensaje prellenado.
+  - Correo a provembutidos01@gmail.com con asunto "Consulta desde la página web".
+  - Ubicación con dirección PFXM+QGC, J Gutiérrez, 170121 Quito y botón "Cómo llegar".
+  - Formulario conectado con FormSubmit que envía a provembutidos01@gmail.com y muestra "Mensaje enviado".
 */
 import Contenedor from "../ui/Contenedor.astro";
 import Boton from "../ui/Boton.astro";
 import UbicacionHorario from "../gadgets/UbicacionHorario.astro";
+import { redes, sitio, whatsapp } from "../../datos/sitio";
+
+const urlWhatsapp = `https://wa.me/${whatsapp.numero}?text=${encodeURIComponent(whatsapp.mensaje)}`;
+const urlCorreo = `mailto:${sitio.correo}?subject=${encodeURIComponent("Consulta desde la página web")}`;
+const direccionTexto = "PFXM+QGC, J Gutiérrez, 170121 Quito";
+const urlMaps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(direccionTexto)}`;
+const urlMapsEmbed = `https://www.google.com/maps?q=${encodeURIComponent(direccionTexto)}&output=embed`;
 ---
 
 <section id="contacto-formulario" class="py-12 sm:py-16 md:py-24">
@@ -44,7 +55,13 @@ import UbicacionHorario from "../gadgets/UbicacionHorario.astro";
               <div
                 class="flex h-11 w-11 shrink-0 items-center justify-center rounded-marca bg-fondo text-marca borde-marca"
               >
-                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg
+                  class="h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
                   <path
                     stroke-linecap="round"
                     stroke-linejoin="round"
@@ -55,9 +72,9 @@ import UbicacionHorario from "../gadgets/UbicacionHorario.astro";
               </div>
               <div class="flex-1">
                 <p class="text-xs font-bold text-marca-contraste uppercase opacity-75">WhatsApp</p>
-                <p class="text-base font-bold text-marca-contraste">096 286 8133</p>
+                <p class="text-base font-bold text-marca-contraste">+593 96 286 8133</p>
                 <a
-                  href="https://wa.me/593962868133"
+                  href={urlWhatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
                   class="mt-1 inline-flex items-center gap-1 text-xs font-bold text-marca-contraste underline hover:opacity-85"
@@ -73,7 +90,13 @@ import UbicacionHorario from "../gadgets/UbicacionHorario.astro";
               <div
                 class="flex h-11 w-11 shrink-0 items-center justify-center rounded-marca bg-fondo text-marca borde-marca"
               >
-                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg
+                  class="h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
                   <path
                     stroke-linecap="round"
                     stroke-linejoin="round"
@@ -87,10 +110,10 @@ import UbicacionHorario from "../gadgets/UbicacionHorario.astro";
                   Correo electrónico
                 </p>
                 <p class="text-sm font-bold break-all text-marca-contraste sm:text-base">
-                  provembutidos01@gmail.com
+                  {sitio.correo}
                 </p>
                 <a
-                  href="mailto:provembutidos01@gmail.com"
+                  href={urlCorreo}
                   class="mt-1 inline-flex items-center gap-1 text-xs font-bold text-marca-contraste underline hover:opacity-85"
                 >
                   <span>Enviar correo</span>
@@ -104,7 +127,13 @@ import UbicacionHorario from "../gadgets/UbicacionHorario.astro";
               <div
                 class="flex h-11 w-11 shrink-0 items-center justify-center rounded-marca bg-fondo text-marca borde-marca"
               >
-                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg
+                  class="h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
                   <path
                     stroke-linecap="round"
                     stroke-linejoin="round"
@@ -120,9 +149,16 @@ import UbicacionHorario from "../gadgets/UbicacionHorario.astro";
               </div>
               <div class="flex-1">
                 <p class="text-xs font-bold text-marca-contraste uppercase opacity-75">Ubicación</p>
-                <p class="text-sm text-marca-contraste sm:text-base">
-                  J Gutiérrez S9-125, Quito, Ecuador 170121
-                </p>
+                <p class="text-sm text-marca-contraste sm:text-base">{direccionTexto}</p>
+                <a
+                  href={urlMaps}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-1 inline-flex items-center gap-1 text-xs font-bold text-marca-contraste underline hover:opacity-85"
+                >
+                  <span>Cómo llegar</span>
+                  <span aria-hidden="true">→</span>
+                </a>
               </div>
             </div>
           </div>
@@ -131,7 +167,7 @@ import UbicacionHorario from "../gadgets/UbicacionHorario.astro";
         <!-- Mapa -->
         <iframe
           title="Mapa de Embutidos Don Alfredo"
-          src="https://www.google.com/maps?q=Embutidos+Don+Alfredo,+J+Gutiérrez+S9-125,+Quito,+Ecuador&output=embed"
+          src={urlMapsEmbed}
           class="mt-6 h-56 w-full rounded-marca borde-marca"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"></iframe>
@@ -149,23 +185,19 @@ import UbicacionHorario from "../gadgets/UbicacionHorario.astro";
           <p class="text-xs font-bold tracking-wider text-marca-contraste uppercase opacity-80">
             Síguenos en redes sociales
           </p>
-          <div class="mt-3 flex items-center gap-4">
-            <a
-              href="https://www.facebook.com/profile.php?id=100093854029699"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-marca bg-fondo px-3 py-1.5 text-xs font-bold text-texto transition borde-marca hover:bg-superficie hover:text-texto"
-            >
-              Facebook
-            </a>
-            <a
-              href="https://www.instagram.com/embutidosdonalfredo_ec?xtok=dXJhcWR5d2MwYmRy"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-marca bg-fondo px-3 py-1.5 text-xs font-bold text-texto transition borde-marca hover:bg-superficie hover:text-texto"
-            >
-              Instagram
-            </a>
+          <div class="mt-3 flex flex-wrap items-center gap-4">
+            {
+              redes.map((red) => (
+                <a
+                  href={red.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-marca bg-fondo px-3 py-1.5 text-xs font-bold text-texto transition borde-marca hover:bg-superficie hover:text-texto motion-reduce:transition-none"
+                >
+                  {red.nombre}
+                </a>
+              ))
+            }
           </div>
         </div>
       </div>
@@ -179,51 +211,104 @@ import UbicacionHorario from "../gadgets/UbicacionHorario.astro";
           Déjanos tus datos y nos pondremos en contacto contigo a la brevedad posible.
         </p>
 
-        <form
-          class="mt-8 space-y-6"
-          onsubmit="event.preventDefault(); alert('¡Gracias por comunicarte! Tu mensaje ha sido enviado correctamente.'); this.reset();"
-        >
+        <form class="mt-8 space-y-6" data-formulario-contacto data-correo-destino={sitio.correo}>
           <div class="space-y-2">
-            <label for="nombre" class="text-sm font-bold text-texto"> Nombre completo </label>
+            <label for="nombre" class="text-sm font-bold text-texto">Nombre completo</label>
             <input
               type="text"
               id="nombre"
               name="nombre"
               required
-              class="w-full rounded-marca bg-fondo px-4 py-3 text-texto transition borde-marca placeholder:text-texto/40 focus:outline-none"
+              class="w-full rounded-marca bg-fondo px-4 py-3 text-texto transition borde-marca placeholder:text-texto/40 focus:outline-none motion-reduce:transition-none"
               placeholder="Ej. Juan Pérez"
             />
           </div>
 
           <div class="space-y-2">
-            <label for="correo" class="text-sm font-bold text-texto"> Correo electrónico </label>
+            <label for="correo" class="text-sm font-bold text-texto">Correo electrónico</label>
             <input
               type="email"
               id="correo"
               name="correo"
               required
-              class="w-full rounded-marca bg-fondo px-4 py-3 text-texto transition borde-marca placeholder:text-texto/40 focus:outline-none"
+              class="w-full rounded-marca bg-fondo px-4 py-3 text-texto transition borde-marca placeholder:text-texto/40 focus:outline-none motion-reduce:transition-none"
               placeholder="Ej. juan@correo.com"
             />
           </div>
 
           <div class="space-y-2">
-            <label for="mensaje" class="text-sm font-bold text-texto"> Mensaje o consulta </label>
+            <label for="mensaje" class="text-sm font-bold text-texto">Mensaje o consulta</label>
             <textarea
               id="mensaje"
               name="mensaje"
               rows="4"
               required
-              class="w-full rounded-marca bg-fondo px-4 py-3 text-texto transition borde-marca placeholder:text-texto/40 focus:outline-none"
+              class="w-full rounded-marca bg-fondo px-4 py-3 text-texto transition borde-marca placeholder:text-texto/40 focus:outline-none motion-reduce:transition-none"
               placeholder="¿Qué consulta tienes sobre nuestros embutidos o distribución?..."
             ></textarea>
           </div>
 
-          <div class="pt-2">
+          <div class="flex flex-wrap items-center gap-4 pt-2">
             <Boton type="submit">Enviar mensaje</Boton>
+            <p
+              data-formulario-estado
+              aria-live="polite"
+              class="hidden text-sm font-bold text-marca"
+            >
+            </p>
           </div>
         </form>
       </div>
     </div>
   </Contenedor>
 </section>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>("[data-formulario-contacto]").forEach((formulario) => {
+    const estado = formulario.querySelector<HTMLElement>("[data-formulario-estado]");
+    const boton = formulario.querySelector<HTMLButtonElement>("button[type='submit']");
+    const destino = formulario.dataset.correoDestino ?? "";
+
+    formulario.addEventListener("submit", async (evento) => {
+      evento.preventDefault();
+      if (!destino || !estado || !boton) return;
+
+      const datos = new FormData(formulario);
+      const nombre = String(datos.get("nombre") ?? "").trim();
+      const correo = String(datos.get("correo") ?? "").trim();
+      const mensaje = String(datos.get("mensaje") ?? "").trim();
+
+      boton.disabled = true;
+      estado.classList.remove("hidden", "text-texto-suave");
+      estado.classList.add("text-marca");
+      estado.textContent = "Enviando...";
+
+      try {
+        const respuesta = await fetch(`https://formsubmit.co/ajax/${destino}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            nombre,
+            email: correo,
+            mensaje,
+            _subject: "Consulta desde la página web - Embutidos Don Alfredo",
+          }),
+        });
+
+        if (!respuesta.ok) throw new Error("Error en el envío");
+
+        formulario.reset();
+        estado.textContent = "Mensaje enviado";
+      } catch {
+        estado.classList.remove("text-marca");
+        estado.classList.add("text-texto-suave");
+        estado.textContent = "No se pudo enviar en este momento. Escríbenos por WhatsApp o correo.";
+      } finally {
+        boton.disabled = false;
+      }
+    });
+  });
+</script>

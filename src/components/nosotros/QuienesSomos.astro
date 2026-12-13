@@ -1,51 +1,170 @@
 ---
 /*
-  Sección Quiénes somos en la página Nosotros.
+  Sección Quiénes somos (Nuestra historia) en la página Nosotros.
+  - Título "Nuestra historia" en negro (text-texto) que cae suavemente desde arriba.
+  - Mancha orgánica de color y líneas que aparecen escalonadas quedando estáticas al final.
 */
-import { Image } from "astro:assets";
 import Contenedor from "../ui/Contenedor.astro";
-import fotoHistoria from "@pack/logos/Logo negro.svg";
+import Boton from "../ui/Boton.astro";
+
+const lineasHistoria = [
+  "Embutidos Don Alfredo es una empresa ecuatoriana dedicada a la producción y comercialización de embutidos de alta calidad.",
+  "Nuestro propósito es llevar sabor y tradición a cada hogar,",
+  "ofreciendo productos que formen parte de las comidas y momentos especiales de nuestros clientes.",
+];
 ---
 
-<section id="quienes-somos" class="py-12 sm:py-16 md:py-24">
-  <Contenedor>
-    <div class="grid items-stretch gap-8 lg:grid-cols-2" data-revelar-cascada>
-      <div
-        class="flex min-h-75 items-center justify-center overflow-hidden rounded-marca bg-fondo p-8 shadow-marca borde-marca sm:p-12 lg:min-h-90 lg:p-16"
-        data-revelar
+<section id="quienes-somos" class="py-8 sm:py-12">
+  <!-- Sección abierta Nuestra historia con efecto fluido waaark.com/works -->
+  <div data-truco-works class="relative overflow-hidden py-14 sm:py-20">
+    <!-- Mancha orgánica de color que barre suavemente el fondo -->
+    <svg
+      aria-hidden="true"
+      data-works-mancha
+      viewBox="0 0 1440 500"
+      preserveAspectRatio="none"
+      class="pointer-events-none absolute inset-0 h-full w-full fill-current text-superficie opacity-0"
+    >
+      <path
+        d="M-60,90 C220,-20 480,170 760,70 C1040,-30 1260,130 1500,40 L1500,450 C1220,510 960,360 680,450 C400,530 160,390 -60,460 Z"
+      ></path>
+    </svg>
+
+    <Contenedor class="relative z-10 text-center">
+      <h1
+        data-historia-titulo
+        class="text-4xl font-bold tracking-tight text-texto sm:text-5xl lg:text-6xl"
       >
-        <Image
-          src={fotoHistoria}
-          alt="Embutidos Don Alfredo"
-          class="h-auto max-h-64 w-full max-w-xs object-contain sm:max-h-72 sm:max-w-sm lg:max-h-80 lg:max-w-md"
-          loading="eager"
-        />
+        Nuestra historia
+      </h1>
+
+      <div class="mx-auto mt-8 flex max-w-3xl flex-col items-center gap-3">
+        {
+          lineasHistoria.map((linea) => (
+            <button
+              type="button"
+              data-works-item
+              data-works-opcion
+              class="w-full cursor-pointer px-2 py-1.5 text-center font-texto text-base leading-relaxed font-medium text-texto transition-colors duration-200 hover:text-marca focus-visible:text-marca data-[activo=true]:text-marca motion-reduce:transition-none sm:text-xl"
+            >
+              {linea}
+            </button>
+          ))
+        }
       </div>
 
-      <div
-        class="flex flex-col items-center justify-center rounded-marca bg-marca p-8 text-center text-marca-contraste shadow-marca borde-marca sm:p-12 lg:items-start lg:text-left"
-        data-revelar
-      >
-        <h1 class="text-4xl font-bold tracking-tight text-marca-contraste sm:text-5xl lg:text-6xl">
-          Conoce nuestra historia.
-        </h1>
-
-        <p class="mt-6 text-base leading-relaxed text-marca-contraste opacity-95 sm:text-lg">
-          Embutidos Don Alfredo es una empresa ecuatoriana dedicada a la producción y
-          comercialización de embutidos de alta calidad. Nuestro propósito es llevar sabor y
-          tradición a cada hogar, ofreciendo productos que formen parte de las comidas y momentos
-          especiales de nuestros clientes.
-        </p>
-
-        <div class="mt-8">
-          <a
-            href="#nuestra-esencia"
-            class="inline-flex items-center gap-2 rounded-marca bg-marca-contraste px-5 py-3 font-bold text-marca shadow-marca transition borde-marca hover:opacity-90 motion-reduce:transition-none"
-          >
-            Conocer más
-          </a>
-        </div>
+      <div data-works-item class="mt-10 flex justify-center">
+        <Boton href="#nuestra-esencia">Conocer más</Boton>
       </div>
-    </div>
-  </Contenedor>
+    </Contenedor>
+  </div>
 </section>
+
+<script>
+  import { animate, inView, stagger } from "motion";
+
+  const prefiereMenosMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.querySelectorAll<HTMLElement>("[data-truco-works]").forEach((escenario) => {
+    const titulo = escenario.querySelector<HTMLElement>("[data-historia-titulo]");
+    const elementosEntrada = escenario.querySelectorAll<HTMLElement>("[data-works-item]");
+    const opciones = escenario.querySelectorAll<HTMLButtonElement>("[data-works-opcion]");
+    const mancha = escenario.querySelector<SVGElement>("[data-works-mancha]");
+
+    if (!prefiereMenosMovimiento) {
+      if (mancha) {
+        animate(mancha, { opacity: 0, x: -60, scale: 0.96 }, { duration: 0 });
+      }
+      if (titulo) {
+        // Estado inicial arriba para que caiga suavemente desde arriba
+        animate(titulo, { opacity: 0, y: -50 }, { duration: 0 });
+      }
+      if (elementosEntrada.length > 0) {
+        animate(elementosEntrada, { opacity: 0, y: 22 }, { duration: 0 });
+      }
+
+      inView(
+        escenario,
+        () => {
+          if (mancha) {
+            animate(
+              mancha,
+              { opacity: [0, 0.9], x: [-60, 0], scale: [0.96, 1] },
+              { duration: 0.7 },
+            );
+          }
+          if (titulo) {
+            animate(titulo, { opacity: [0, 1], y: [-50, 0] }, { duration: 0.55 });
+          }
+          if (elementosEntrada.length > 0) {
+            animate(
+              elementosEntrada,
+              { opacity: [0, 1], y: [22, 0] },
+              { duration: 0.45, delay: stagger(0.11, { startDelay: 0.15 }) },
+            );
+          }
+        },
+        { amount: 0.15 },
+      );
+    } else if (mancha) {
+      animate(mancha, { opacity: 0.9 }, { duration: 0 });
+    }
+
+    if (opciones.length === 0) return;
+
+    const resaltarOpcion = (activa: HTMLButtonElement) => {
+      opciones.forEach((op) => {
+        const esActiva = op === activa;
+        if (esActiva) {
+          op.setAttribute("data-activo", "true");
+        } else {
+          op.removeAttribute("data-activo");
+        }
+
+        if (!prefiereMenosMovimiento) {
+          animate(
+            op,
+            { opacity: esActiva ? 1 : 0.35, scale: esActiva ? 1.02 : 1 },
+            { duration: 0.22 },
+          );
+        } else {
+          op.classList.toggle("opacity-40", !esActiva);
+        }
+      });
+
+      if (mancha && !prefiereMenosMovimiento) {
+        animate(mancha, { scale: 1.03 }, { duration: 0.35 });
+      }
+    };
+
+    const restaurarTodas = () => {
+      opciones.forEach((op) => {
+        op.removeAttribute("data-activo");
+        if (!prefiereMenosMovimiento) {
+          animate(op, { opacity: 1, scale: 1 }, { duration: 0.22 });
+        } else {
+          op.classList.remove("opacity-40");
+        }
+      });
+
+      if (mancha && !prefiereMenosMovimiento) {
+        animate(mancha, { scale: 1 }, { duration: 0.35 });
+      }
+    };
+
+    opciones.forEach((opcion) => {
+      opcion.addEventListener("pointerenter", () => resaltarOpcion(opcion));
+      opcion.addEventListener("focus", () => resaltarOpcion(opcion));
+      opcion.addEventListener("click", () => {
+        const yaActiva = opcion.getAttribute("data-activo") === "true";
+        if (yaActiva) {
+          restaurarTodas();
+        } else {
+          resaltarOpcion(opcion);
+        }
+      });
+    });
+
+    escenario.addEventListener("mouseleave", restaurarTodas);
+  });
+</script>
