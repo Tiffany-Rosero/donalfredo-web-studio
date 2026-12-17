@@ -94,9 +94,4 @@
       scroll-behavior: smooth;
     }
   }
-
-  html.animar [data-revelar],
-  html.animar [data-revelar-cascada] > * {
-    opacity: 0;
-  }
 }
