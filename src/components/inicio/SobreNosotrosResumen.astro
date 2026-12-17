@@ -68,8 +68,8 @@ import Boton from "../ui/Boton.astro";
     if (!titulo || !linea || !mancha) return;
 
     if (!prefiereMenosMovimiento) {
-      // Estado inicial desplazado a la derecha para entrar hacia la izquierda
-      animate(titulo, { opacity: 0, x: 80 }, { duration: 0 });
+      // Estado inicial desplazado a la derecha para entrar hacia la izquierda (sin ocultar el texto)
+      animate(titulo, { x: 80 }, { duration: 0 });
       animate(linea, { opacity: 0, x: 80, scaleX: 0.4 }, { duration: 0 });
       animate(mancha, { opacity: 0, x: 60 }, { duration: 0 });
 
@@ -77,7 +77,7 @@ import Boton from "../ui/Boton.astro";
         tarjeta,
         () => {
           animate(mancha, { opacity: [0, 0.45], x: [60, 0] }, { duration: 0.7 });
-          animate(titulo, { opacity: [0, 1], x: [80, 0] }, { duration: 0.6, delay: 0.08 });
+          animate(titulo, { x: [80, 0] }, { duration: 0.6, delay: 0.08 });
           animate(
             linea,
             { opacity: [0, 0.85], x: [80, 0], scaleX: [0.4, 1] },
